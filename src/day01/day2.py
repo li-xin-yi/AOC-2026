@@ -1,4 +1,6 @@
 import sys
+from collections import Counter
+
 pattern = "roygbv"
 idx = {c: i for i, c in enumerate(pattern)}
 
@@ -14,11 +16,24 @@ def dist(a, b):
 
 instructions = read_input('inputs/day02.txt')
 
+
+
 last = 'r'
-res = 0
+res1 = 0
 for p in instructions:
-    res += dist(last, p)
+    res1 += dist(last, p)
     last = p
 
+cnt = Counter(instructions)
+res2 = 0
+last = 'r'
 
-print(f"Part 1: {res}")
+while cnt:
+    next_color = max(cnt.keys(), key=lambda c: dist(last, c))
+    res2 += dist(last, next_color)
+    res2 += len(pattern) * (cnt[next_color] - 1)
+    last = next_color
+    del cnt[next_color]
+
+print(f"Part 1: {res1}")
+print(f"Part 2: {res2}")
